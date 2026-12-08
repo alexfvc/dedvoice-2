@@ -1,0 +1,36 @@
+services:
+  frontend-build:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: https://server-alexfvc.alewife-climb.ts.net/api
+    volumes:
+      - frontend_dist:/srv
+
+  backend:
+    build:
+      context: ./backend
+    shm_size: "2gb"
+    ports:
+      - "127.0.0.1:5900:5900"
+    volumes:
+      - ./backend/.session_token:/app/.session_token
+      - ./backend/chrome_profile:/app/chrome_profile
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - frontend_dist:/srv:ro
+    depends_on:
+      frontend-build:
+        condition: service_completed_successfully
+      backend:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  frontend_dist:

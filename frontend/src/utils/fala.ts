@@ -78,29 +78,84 @@ export function parsearNumero(raw: string): number | null {
   return base !== null ? base + fracao : null
 }
 
+// ── Multi-aluno parser ─────────────────────────────────────────────────────
+
+const EH_NOTA = /^\d+(?:[,.]\d+)?$/
+
+// "e" é seguro: o loop extenso testa janelas 3→1 antes de qualquer token ser
+// verificado individualmente — "sete e meio" é consumido como bloco de 3 e "e"
+// nunca chega ao check de DESCARTAR isolado.
+// "vírgula"/"ponto" evitam aluno fantasma quando o decimal extenso não está nos
+// SUFIXOS (ex: "oito vírgula dois" → len=3 falha, "oito" vira nota=8, "vírgula"
+// seria acumulado como nome sem a correção). Casos cobertos pelos SUFIXOS
+// ("oito vírgula cinco") são capturados pela janela len=3 antes de chegar aqui.
+const DESCARTAR = new Set([
+  'o', 'a', 'e', 'ai', 'aí', 'então', 'entao', 'agora',
+  'próximo', 'proximo', 'próxima', 'proxima', 'seguinte',
+  'virgula', 'vírgula', 'ponto',
+])
+
+function tokenizar(texto: string): string[] {
+  return texto
+    .replace(/(\d+)\s*(?:vírgula|virgula|ponto)\s*(\d+)/gi, '$1,$2')
+    .replace(/(?<!\d)[,;:]|[,;:](?!\d)/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+}
+
+interface RegistroParsed {
+  nome: string
+  nota: number
+  linha: string
+}
+
 /**
- * Converte uma linha transcrita no formato "Nome, nota" em "Nome;Nota" (CSV).
- * Aceita vírgula literal ou a palavra "vírgula" como separador entre nome e nota.
- * Retorna null se a linha não puder ser parseada (sem separador ou nota inválida).
+ * Converte um segmento STT com um ou mais alunos em registros "Nome;Nota".
+ * Lida com múltiplos alunos sem separador explícito, palavras de preenchimento
+ * e números por extenso ("sete e meio", "vinte e cinco").
  */
-export function parsearEntrada(linha: string): string | null {
-  if (!linha.trim()) return null
+export function parsearMultiplos(texto: string): {
+  registros: RegistroParsed[]
+  nomePendente: string
+} {
+  const tokens = tokenizar(texto)
+  const registros: RegistroParsed[] = []
+  let nomeAtual: string[] = []
+  let i = 0
 
-  // Substitui o separador oral " vírgula " por vírgula literal.
-  // Requer espaços em ambos os lados para não afetar palavras que contenham
-  // "vírgula" como parte interna (caso raro, mas possível em nomes compostos).
-  const normalizada = linha.trim().replace(/ v[ií]rgula /gi, ',')
+  const emitir = (nota: number): void => {
+    const nome = nomeAtual.join(' ').trim()
+    nomeAtual = []
+    if (nome) registros.push({ nome, nota, linha: `${nome};${nota}` })
+  }
 
-  const idx = normalizada.indexOf(',')
-  if (idx < 0) return null
+  while (i < tokens.length) {
+    const token = tokens[i]
 
-  const nome = normalizada.slice(0, idx).trim()
-  const notaStr = normalizada.slice(idx + 1).trim()
+    if (DESCARTAR.has(token.toLowerCase())) { i++; continue }
 
-  if (!nome || !notaStr) return null
+    if (EH_NOTA.test(token)) {
+      emitir(parseFloat(token.replace(',', '.')))
+      i++
+      continue
+    }
 
-  const nota = parsearNumero(notaStr)
-  if (nota === null) return null
+    // Janela extenso: prefere o match mais longo (3→1) para "sete e meio" > "sete"
+    let matched = false
+    const maxLen = Math.min(3, tokens.length - i)
+    for (let len = maxLen; len >= 1; len--) {
+      const nota = parsearNumero(tokens.slice(i, i + len).join(' '))
+      if (nota !== null) {
+        emitir(nota)
+        i += len
+        matched = true
+        break
+      }
+    }
 
-  return `${nome};${nota}`
+    if (!matched) { nomeAtual.push(token); i++ }
+  }
+
+  return { registros, nomePendente: nomeAtual.join(' ').trim() }
 }

@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.session_token
+chrome_profile/
+.env
+.env.*

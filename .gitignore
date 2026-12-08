@@ -48,3 +48,4 @@ desktop.ini
 
 # ── Chrome / undetected-chromedriver ─────────────────
 chromedriver*
+chrome_profile/

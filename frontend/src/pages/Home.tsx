@@ -15,7 +15,7 @@ import { SkeletonTable } from '../components/SkeletonTable'
 import { extrairErro, is401 } from '../utils/erros'
 import { formatTempo } from '../utils/formatacao'
 import { parseCsv } from '../utils/csv'
-import { parsearEntrada } from '../utils/fala'
+import { parsearMultiplos } from '../utils/fala'
 import type { Turma, Aluno, MatchResult, PreviewResponse, TokenStatus, CaptureStatus } from '../types'
 import './Home.css'
 
@@ -230,11 +230,12 @@ export function Home() {
   }
 
   const handleTextoFinal = useCallback((texto: string) => {
-    const linha = parsearEntrada(texto)
-    if (!linha) return
+    const { registros } = parsearMultiplos(texto)
+    if (registros.length === 0) return
+    const linhas = registros.map(r => r.linha).join('\n')
     setCsvText(prev => {
       const atual = prev.trimEnd()
-      return atual ? `${atual}\n${linha}` : linha
+      return atual ? `${atual}\n${linhas}` : linhas
     })
   }, [])
 
@@ -316,7 +317,7 @@ export function Home() {
       {step === 'turma' && (
         <Card title="Selecione a turma e disciplina">
           <select value={turmaId} onChange={e => setTurmaId(Number(e.target.value))} className="field-select">
-            {turmas.map((t) => <option key={t.idTurma} value={t.idTurma}>{t.turma} — {t.disciplina}</option>)}
+            {[...turmas].sort((a, b) => a.turma.localeCompare(b.turma, 'pt-BR')).map((t) => <option key={t.idTurma} value={t.idTurma}>{t.turma} — {t.disciplina}</option>)}
           </select>
           <div className="form-row">
             <label className="form-label">

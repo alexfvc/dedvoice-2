@@ -188,6 +188,8 @@ def iniciar_captura() -> None:
         options.add_argument("--window-size=1400,900")
         options.add_argument("--no-first-run")
         options.add_argument("--no-service-autorun")
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
         options.set_capability("goog:loggingPrefs", {"performance": "ALL"})
 
         driver = uc.Chrome(
