@@ -1,0 +1,31 @@
+.btn {
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn--primary { background: var(--color-primary); color: #fff; }
+.btn--primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+
+.btn--secondary { background: var(--color-secondary-bg); color: var(--color-secondary-text); }
+.btn--secondary:hover:not(:disabled) { background: var(--color-secondary-hover); }
+
+.btn--danger { background: var(--color-danger); color: #fff; }
+.btn--danger:hover:not(:disabled) { background: var(--color-danger-hover); }
+
+.btn-group {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: 12px;
+  flex-wrap: wrap;
+}

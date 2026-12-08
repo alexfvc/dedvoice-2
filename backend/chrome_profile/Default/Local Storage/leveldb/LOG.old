@@ -1,0 +1,6 @@
+2026/12/07-16:53:09.794 27b0 Reusing MANIFEST C:\Users\alexf\OneDrive\Área de Trabalho\dedvoice\backend\chrome_profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/12/07-16:53:09.797 27b0 Recovering log #24
+2026/12/07-16:53:09.804 27b0 Reusing old log C:\Users\alexf\OneDrive\Área de Trabalho\dedvoice\backend\chrome_profile\Default\Local Storage\leveldb/000024.log 
+2026/12/07-16:54:09.812 614c Level-0 table #28: started
+2026/12/07-16:54:09.818 614c Level-0 table #28: 10751 bytes OK
+2026/12/07-16:54:09.820 614c Delete type=0 #24

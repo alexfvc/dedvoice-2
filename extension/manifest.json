@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "DedVoice Connector",
+  "version": "1.0",
+  "description": "Captura automaticamente a sessão do DED+ para o DedVoice.",
+  "permissions": ["webRequest"],
+  "host_permissions": [
+    "https://dedmais.educacao.mg.gov.br/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "DedVoice Connector"
+  }
+}

@@ -1,0 +1,50 @@
+# ── Python ──────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# ── Segredos / sessão ────────────────────────────────
+.env
+.env.*
+!.env.example
+.session_token
+
+# ── Node / Vite ──────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+*.local
+
+# ── OS ───────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDEs ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
+
+# ── Claude Code ──────────────────────────────────────
+.agents/
+.claude/
+
+# ── Markdown ─────────────────────────────────────────
+*.md
+
+# ── Chrome / undetected-chromedriver ─────────────────
+chromedriver*

@@ -1,0 +1,26 @@
+.error-boundary {
+  padding: 32px;
+  text-align: center;
+  font-family: var(--font-family);
+}
+
+.error-boundary__mensagem {
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+}
+
+.error-boundary__btn {
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: var(--font-family);
+  font-size: inherit;
+}
+
+.error-boundary__btn:hover {
+  background: var(--color-primary-hover);
+}

@@ -1,0 +1,7 @@
+.env
+.session_token
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

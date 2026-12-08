@@ -1,0 +1,72 @@
+.botao-ditar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.botao-ditar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: background 0.15s;
+  background: var(--color-secondary-bg);
+  color: var(--color-secondary-text);
+}
+
+.botao-ditar__btn:hover:not(:disabled) {
+  background: var(--color-secondary-hover);
+}
+
+.botao-ditar__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.botao-ditar__btn--gravando {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.botao-ditar__btn--gravando:hover:not(:disabled) {
+  background: var(--color-danger-hover);
+}
+
+.botao-ditar__indicador {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.botao-ditar__btn--gravando .botao-ditar__indicador {
+  animation: ditar-pulsar 1s ease-in-out infinite;
+}
+
+@keyframes ditar-pulsar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.botao-ditar__interim {
+  font-size: var(--font-size-meta);
+  color: var(--color-text-muted);
+  font-style: italic;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.botao-ditar__nao-suportado {
+  font-size: var(--font-size-meta);
+  color: var(--color-text-muted);
+}

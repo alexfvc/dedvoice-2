@@ -1,0 +1,63 @@
+:root {
+  /* Marca institucional */
+  --color-primary: #63396B;
+  --color-primary-hover: #52305A;
+  --color-primary-light: #EDE2EF;
+  --color-section-evals: #4F8197;
+
+  /* Superfícies */
+  --color-bg: #EFEFEF;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F8F5F9;
+  --color-border: #E2E8F0;
+
+  /* Texto */
+  --color-text: #1E1E1E;
+  --color-text-muted: #6B6B6B;
+  --color-text-light: #94A3B8;
+
+  /* Semântica */
+  --color-success: #5FA65F;
+  --color-success-bg: #F0FDF4;
+  --color-success-border: #BBF7D0;
+  --color-warning: #F07A4F;
+  --color-warning-bg: #FFF7ED;
+  --color-warning-border: #FED7AA;
+  --color-danger: #E0474C;
+  --color-danger-bg: #FEF2F2;
+  --color-danger-border: #FECACA;
+
+  /* Info (badge do navegador) */
+  --color-info: #3B82F6;
+  --color-info-bg: #EFF6FF;
+  --color-info-border: #BFDBFE;
+
+  /* Botão secundário */
+  --color-secondary-bg: #E8E0EA;
+  --color-secondary-text: #3D1F45;
+  --color-secondary-hover: #DDD0E0;
+
+  /* Hover do botão danger */
+  --color-danger-hover: #c73d42;
+
+  /* Status box */
+  --color-surface-muted: #F8FAFC;
+  --color-text-secondary: #475569;
+  --color-success-text: #15803d;
+
+  /* Forma e espaço */
+  --radius-card: 16px;
+  --radius-field: 8px;
+  --radius-pill: 999px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+  /* Tipografia */
+  --font-family: 'Roboto', system-ui, sans-serif;
+  --font-size-title: 22px;
+  --font-size-card-title: 16px;
+  --font-size-body: 15px;
+  --font-size-meta: 13px;
+}
