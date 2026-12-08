@@ -157,5 +157,6 @@ export function parsearMultiplos(texto: string): {
     if (!matched) { nomeAtual.push(token); i++ }
   }
 
+  
   return { registros, nomePendente: nomeAtual.join(' ').trim() }
 }
